@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Xin lỗi người yêu</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #ffe6f2, #ffccdd);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #d63384;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 450px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .gif-image {
+      width: 250px;
+      height: auto;
+      margin: 10px auto 20px;
+      display: block;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      outline: none !important;
+      background: transparent !important;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: bold;
+      margin: 15px 0;
+      color: #e91e63;
+      transition: opacity 0.5s ease;
+    }
+
+    .hint {
+      font-size: 16px;
+      color: #e91e63;
+      font-style: italic;
+      margin: 10px 0 25px;
+      transition: opacity 0.5s ease;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+      position: relative;
+      transition: opacity 0.5s ease;
+    }
+
+    button {
+      padding: 12px 35px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 110px;
+      position: relative;
+    }
+
+    .btn-yes {
+      background-color: #e91e63;
+      color: white;
+    }
+
+    .btn-no {
+      background-color: #4caf50;
+      color: white;
+      position: absolute;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .thank-you, .final-message {
+      display: none;
+      font-size: 26px;
+      font-weight: bold;
+      color: #e91e63;
+      margin-top: 25px;
+      animation: fadeIn 1s ease-in;
+      line-height: 1.5;
+    }
+
+    .final-message {
+      font-size: 28px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img id="gif" src="gif1.webp" alt="Xin lỗi" class="gif-image" />
+    
+    <h1 id="title">Đừng giận anh nữa nhé? 🥺</h1>
+    
+    <p class="hint" id="hintText">em mà thoát ra là đồng ý tha lỗi cho anh rồi đó nha 😘</p>
+
+    <div class="buttons" id="buttons">
+      <button class="btn-yes" id="btnYes">Vâng</button>
+      <button class="btn-no" id="btnNo">Không</button>
+    </div>
+
+    <div class="thank-you" id="thankYou">
+      Cảm ơn công chúa đã tha lỗi cho anh! ❤️
+    </div>
+
+    <div class="final-message" id="finalMessage">
+      ôi trời ơi yêu công chúa quá đi ❤️
+    </div>
+  </div>
+
+<script>
+  const btnNo = document.getElementById("btnNo");
+  const btnYes = document.getElementById("btnYes");
+  const gif = document.getElementById("gif");
+  const buttons = document.getElementById("buttons");
+  const thankYou = document.getElementById("thankYou");
+  const finalMessage = document.getElementById("finalMessage");
+  const title = document.getElementById("title");
+  const hintText = document.getElementById("hintText");
+  const container = document.querySelector(".container");
+
+  // Di chuyển nút "Không"
+  btnNo.addEventListener("mouseover", moveButton);
+  btnNo.addEventListener("click", moveButton);
+
+  function moveButton() {
+    const containerRect = container.getBoundingClientRect();
+    const btnRect = btnNo.getBoundingClientRect();
+    const maxX = containerRect.width - btnRect.width;
+    const maxY = containerRect.height - btnRect.height;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    btnNo.style.left = `${x}px`;
+    btnNo.style.top = `${y}px`;
+  }
+
+  // Khi nhấn "Vâng"
+  btnYes.addEventListener("click", () => {
+    // Bước 1: Chuyển sang gif2 + hiển thị thankYou
+    gif.src = "gif2.webp";
+
+    title.style.opacity = '0';
+    hintText.style.opacity = '0';
+    buttons.style.opacity = '0';
+
+    setTimeout(() => {
+      title.style.display = 'none';
+      hintText.style.display = 'none';
+      buttons.style.display = 'none';
+      thankYou.style.display = 'block';
+    }, 500);
+
+    // Bước 2: Sau 2 giây → chuyển sang gif3 + hiển thị finalMessage
+    setTimeout(() => {
+      gif.src = "gif3.webp";
+      thankYou.style.display = 'none';
+      finalMessage.style.display = 'block';
+    }, 2500); // 500ms fade + 2000ms chờ
+
+    // Bước 3: Sau thêm 2 giây → chuyển sang gif4 (không thêm chữ)
+    setTimeout(() => {
+      gif.src = "gif4.webp";
+    }, 4500); // 2500 + 2000 = 4500ms
+  });
+</script>
+</body>
+</html>
