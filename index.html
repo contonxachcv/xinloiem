@@ -12,30 +12,24 @@
       background: linear-gradient(to bottom, #ffe6f2, #ffccdd);
       height: 100vh;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
-      text-align: center;
-      color: #d63384;
       overflow: hidden;
+      color: #d63384;
     }
 
     .container {
-      max-width: 450px;
-      padding: 20px;
       position: relative;
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      text-align: center;
     }
 
     .gif-image {
       width: 250px;
-      height: auto;
       margin: 10px auto 20px;
       display: block;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      border: none !important;
-      outline: none !important;
-      background: transparent !important;
     }
 
     h1 {
@@ -55,11 +49,9 @@
     }
 
     .buttons {
-      display: flex;
-      justify-content: center;
-      gap: 30px;
-      margin-top: 30px;
       position: relative;
+      margin-top: 30px;
+      height: 70px;
       transition: opacity 0.5s ease;
     }
 
@@ -72,18 +64,23 @@
       cursor: pointer;
       transition: all 0.3s ease;
       min-width: 110px;
-      position: relative;
     }
 
     .btn-yes {
       background-color: #e91e63;
       color: white;
+      margin-right: 30px;
+      z-index: 2;
     }
 
     .btn-no {
       background-color: #4caf50;
       color: white;
       position: absolute;
+      left: calc(50% + 60px);
+      top: 0;
+      z-index: 3;
+      transition: all 0.4s ease;
     }
 
     button:hover {
@@ -101,23 +98,23 @@
       line-height: 1.5;
     }
 
-    .final-message {
-      font-size: 28px;
-    }
+    .final-message { font-size: 28px; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-15px); }
-      to { opacity: 1; transform: translateY(0); }
+      to   { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <img id="gif" src="gif1.webp" alt="Xin lỗi" class="gif-image" />
-    
+
     <h1 id="title">Đừng giận anh nữa nhé? 🥺</h1>
-    
-    <p class="hint" id="hintText">em mà thoát ra là đồng ý tha lỗi cho anh rồi đó nha 😘</p>
+
+    <p class="hint" id="hintText">
+      em mà thoát ra là đồng ý tha lỗi cho anh rồi đó nha 😘
+    </p>
 
     <div class="buttons" id="buttons">
       <button class="btn-yes" id="btnYes">Vâng</button>
@@ -134,61 +131,57 @@
   </div>
 
 <script>
-  const btnNo = document.getElementById("btnNo");
-  const btnYes = document.getElementById("btnYes");
-  const gif = document.getElementById("gif");
-  const buttons = document.getElementById("buttons");
-  const thankYou = document.getElementById("thankYou");
-  const finalMessage = document.getElementById("finalMessage");
-  const title = document.getElementById("title");
-  const hintText = document.getElementById("hintText");
-  const container = document.querySelector(".container");
+const btnNo = document.getElementById("btnNo");
+const btnYes = document.getElementById("btnYes");
+const gif = document.getElementById("gif");
+const title = document.getElementById("title");
+const hintText = document.getElementById("hintText");
+const buttons = document.getElementById("buttons");
+const thankYou = document.getElementById("thankYou");
+const finalMessage = document.getElementById("finalMessage");
 
-  // Di chuyển nút "Không"
-  btnNo.addEventListener("mouseover", moveButton);
-  btnNo.addEventListener("click", moveButton);
+// === Nút "Không" chạy loanh quanh, không ra khỏi màn hình ===
+function moveButton() {
+  const btnRect = btnNo.getBoundingClientRect();
+  const maxX = window.innerWidth - btnRect.width - 20;
+  const maxY = window.innerHeight - btnRect.height - 20;
 
-  function moveButton() {
-    const containerRect = container.getBoundingClientRect();
-    const btnRect = btnNo.getBoundingClientRect();
-    const maxX = containerRect.width - btnRect.width;
-    const maxY = containerRect.height - btnRect.height;
+  const newX = Math.random() * maxX;
+  const newY = Math.random() * maxY;
 
-    const x = Math.random() * maxX;
-    const y = Math.random() * maxY;
+  btnNo.style.position = "fixed"; // giữ vị trí cố định trên màn hình
+  btnNo.style.left = `${newX}px`;
+  btnNo.style.top = `${newY}px`;
+}
 
-    btnNo.style.left = `${x}px`;
-    btnNo.style.top = `${y}px`;
-  }
+// Gán sự kiện di chuột
+btnNo.addEventListener("mouseover", moveButton);
 
-  // Khi nhấn "Vâng"
-  btnYes.addEventListener("click", () => {
-    // Bước 1: Chuyển sang gif2 + hiển thị thankYou
-    gif.src = "gif2.webp";
+// === Khi nhấn "Vâng" ===
+btnYes.addEventListener("click", () => {
+  gif.src = "gif2.webp";
 
-    title.style.opacity = '0';
-    hintText.style.opacity = '0';
-    buttons.style.opacity = '0';
+  title.style.opacity = "0";
+  hintText.style.opacity = "0";
+  buttons.style.opacity = "0";
 
-    setTimeout(() => {
-      title.style.display = 'none';
-      hintText.style.display = 'none';
-      buttons.style.display = 'none';
-      thankYou.style.display = 'block';
-    }, 500);
+  setTimeout(() => {
+    title.style.display = "none";
+    hintText.style.display = "none";
+    buttons.style.display = "none";
+    thankYou.style.display = "block";
+  }, 500);
 
-    // Bước 2: Sau 2 giây → chuyển sang gif3 + hiển thị finalMessage
-    setTimeout(() => {
-      gif.src = "gif3.webp";
-      thankYou.style.display = 'none';
-      finalMessage.style.display = 'block';
-    }, 2500); // 500ms fade + 2000ms chờ
+  setTimeout(() => {
+    gif.src = "gif3.webp";
+    thankYou.style.display = "none";
+    finalMessage.style.display = "block";
+  }, 2500);
 
-    // Bước 3: Sau thêm 2 giây → chuyển sang gif4 (không thêm chữ)
-    setTimeout(() => {
-      gif.src = "gif4.webp";
-    }, 4500); // 2500 + 2000 = 4500ms
-  });
+  setTimeout(() => {
+    gif.src = "gif4.webp";
+  }, 4500);
+});
 </script>
 </body>
 </html>
